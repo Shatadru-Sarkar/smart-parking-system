@@ -19,3 +19,6 @@ $RECYCLE.BIN/
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+# Windows local runner scripts
+*.bat
