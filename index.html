@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Parking Spot Finder & Booking System</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts for sleek modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">🅿️</span>
+        <div class="logo-text">
+          <h1>ParkSmart</h1>
+          <span class="subtitle">Smart Parking Spot Finder & Booking</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="finder-tab">
+          <span class="btn-icon">🔍</span> Find & Book
+        </button>
+        <button class="nav-btn" data-tab="bookings-tab">
+          <span class="btn-icon">🎟️</span> My Bookings <span id="nav-booking-badge" class="badge">0</span>
+        </button>
+        <button class="nav-btn" data-tab="admin-tab">
+          <span class="btn-icon">🔒</span> Admin Panel
+        </button>
+      </nav>
+
+      <!-- System Status & Clock -->
+      <div class="header-status">
+        <div id="connection-pill" class="status-pill checking">
+          <span class="pulse-dot"></span>
+          <span id="connection-text">Checking Backend...</span>
+        </div>
+        <div id="live-clock" class="live-clock">10:00:00 AM</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <!-- Public Overview Metrics Bar (NO revenue displayed here for regular users) -->
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon total">🚗</div>
+        <div class="metric-info">
+          <span class="metric-label">Total Parking Slots</span>
+          <span id="metric-total" class="metric-value">28</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon available">🟢</div>
+        <div class="metric-info">
+          <span class="metric-label">Available Slots</span>
+          <span id="metric-available" class="metric-value">23</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon occupied">🔴</div>
+        <div class="metric-info">
+          <span class="metric-label">Occupied Slots</span>
+          <span id="metric-occupied" class="metric-value">5</span>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon ev">⚡</div>
+        <div class="metric-info">
+          <span class="metric-label">EV Fast Charging</span>
+          <span id="metric-ev-available" class="metric-value">5 Available</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SPOT FINDER & BOOKING -->
+    <section id="finder-tab" class="tab-pane active">
+      <div class="controls-card">
+        <div class="search-filters">
+          <!-- Search input -->
+          <div class="search-box">
+            <span class="input-icon">🔎</span>
+            <input type="text" id="search-input" placeholder="Search spot ID (e.g. A-01, B-03, EV-01)...">
+          </div>
+
+          <!-- Zone filter -->
+          <div class="filter-group">
+            <label for="zone-filter">Zone / Floor:</label>
+            <select id="zone-filter">
+              <option value="ALL">All Zones</option>
+              <option value="Zone A (Ground Floor)">Ground Floor (Zone A)</option>
+              <option value="Zone B (Basement 1)">Basement 1 (Zone B)</option>
+              <option value="Zone C (EV Charging Area)">EV Charging Zone (Zone C)</option>
+            </select>
+          </div>
+
+          <!-- Vehicle Type Filter -->
+          <div class="filter-group">
+            <label for="vehicle-filter">Vehicle Type:</label>
+            <select id="vehicle-filter">
+              <option value="ALL">All Vehicles</option>
+              <option value="Car">Car (₹40/hr)</option>
+              <option value="Bike">Bike (₹20/hr)</option>
+              <option value="EV Car">EV Car (₹60/hr)</option>
+            </select>
+          </div>
+
+          <!-- Status Filter -->
+          <div class="filter-group">
+            <label for="status-filter">Status:</label>
+            <select id="status-filter">
+              <option value="ALL">All Status</option>
+              <option value="AVAILABLE">Available Only</option>
+              <option value="OCCUPIED">Occupied Only</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="parking-legend">
+          <div class="legend-item"><span class="legend-color available"></span> Available (Click to Book)</div>
+          <div class="legend-item"><span class="legend-color occupied"></span> Occupied</div>
+          <div class="legend-item"><span class="legend-color ev"></span> EV Fast Charger</div>
+          <div class="legend-item"><span class="legend-color bike"></span> Bike Slot</div>
+        </div>
+      </div>
+
+      <!-- Parking Lots Visual Display grouped by Zone -->
+      <div id="parking-zones-container" class="parking-zones-wrapper">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 2: MY BOOKINGS & PASSES -->
+    <section id="bookings-tab" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2>My Active Parking Bookings</h2>
+          <p class="section-desc">Manage reserved spots, check countdown timers, and view scannable digital passes.</p>
+        </div>
+        <div class="header-action-group">
+          <button id="demo-expire-btn" class="btn btn-warning-outline btn-sm" title="Quickly test the overtime penalty feature">⚡ Simulate Overdue Spot</button>
+          <button id="refresh-bookings-btn" class="btn btn-secondary">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <div id="bookings-list" class="bookings-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 3: ADMIN DASHBOARD (SECURED WITH LOGIN) -->
+    <section id="admin-tab" class="tab-pane">
+      
+      <!-- 1. Admin Login Gate (Visible when not logged in) -->
+      <div id="admin-login-screen" class="admin-login-wrapper">
+        <div class="admin-login-card">
+          <div class="admin-login-icon">🔐</div>
+          <h2>Admin Authentication</h2>
+          <p class="admin-login-desc">Enter your Facility Administrator credentials to access financial reports and slot management.</p>
+
+          <form id="admin-login-form" class="admin-form">
+            <div class="form-group">
+              <label for="admin-user-input">Admin Username</label>
+              <input type="text" id="admin-user-input" required placeholder="Enter admin username" autocomplete="username">
+            </div>
+
+            <div class="form-group">
+              <label for="admin-pass-input">Password</label>
+              <input type="password" id="admin-pass-input" required placeholder="Enter admin password" autocomplete="current-password">
+            </div>
+
+            <div id="admin-login-error" class="login-error-msg hidden">
+              Invalid credentials. Default: <strong>admin</strong> / <strong>admin123</strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">🔓 Login to Admin Console</button>
+            <div class="demo-cred-hint">
+              <span>Demo Credentials:</span>
+              <code>ID: admin</code> | <code>Pass: admin123</code>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 2. Secured Admin Panel Content (Visible only after successful login) -->
+      <div id="admin-authenticated-view" class="admin-dashboard-wrapper hidden">
+        <div class="admin-top-bar">
+          <div>
+            <h2>Facility Admin & Financial Console</h2>
+            <span class="admin-badge-verified">🔒 Verified Administrator Session</span>
+          </div>
+          <div class="admin-top-actions">
+            <button id="reset-data-btn" class="btn btn-danger-outline btn-sm">⚠️ Reset Demo Data</button>
+            <button id="admin-logout-btn" class="btn btn-secondary btn-sm">🚪 Logout</button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Financial Statistics Grid -->
+        <div class="admin-metrics-grid">
+          <div class="admin-metric-card highlight">
+            <div class="a-metric-top">
+              <span class="a-metric-lbl">Total Revenue Collected</span>
+              <span class="a-metric-icon">💰</span>
+            </div>
+            <span id="admin-total-revenue" class="a-metric-val">₹0</span>
+            <span class="a-metric-sub">Base Tariffs + Overstay Penalties</span>
+          </div>
+
+          <div class="admin-metric-card">
+            <div class="a-metric-top">
+              <span class="a-metric-lbl">Base Tariff Revenue</span>
+              <span class="a-metric-icon">🎫</span>
+            </div>
+            <span id="admin-base-revenue" class="a-metric-val">₹0</span>
+            <span class="a-metric-sub">Scheduled parking fees</span>
+          </div>
+
+          <div class="admin-metric-card penalty">
+            <div class="a-metric-top">
+              <span class="a-metric-lbl">Overstay Penalties</span>
+              <span class="a-metric-icon">⚠️</span>
+            </div>
+            <span id="admin-penalty-revenue" class="a-metric-val">₹0</span>
+            <span class="a-metric-sub">Late exit enforcement fees</span>
+          </div>
+
+          <div class="admin-metric-card">
+            <div class="a-metric-top">
+              <span class="a-metric-lbl">Facility Utilization</span>
+              <span class="a-metric-icon">📈</span>
+            </div>
+            <span id="admin-occupancy-percent" class="a-metric-val">0%</span>
+            <span class="a-metric-sub" id="admin-parked-summary">0 of 28 occupied</span>
+          </div>
+        </div>
+
+        <!-- Overstay Penalty Alert Banner (if any) -->
+        <div id="admin-overstay-alert" class="admin-alert-banner hidden">
+          <span class="alert-icon">⚠️</span>
+          <div>
+            <strong>Attention:</strong> <span id="admin-overstay-alert-msg">1 vehicle is currently overstaying its reserved time!</span>
+          </div>
+        </div>
+
+        <!-- Detailed Revenue Breakdown & Ledger -->
+        <div class="admin-table-card">
+          <div class="card-title-row">
+            <div>
+              <h3>Detailed Revenue Ledger & Transactions</h3>
+              <p class="sub-text">Itemized record of when and how every rupee was generated.</p>
+            </div>
+            <button id="export-ledger-btn" class="btn btn-secondary btn-sm">🖨️ Print Ledger</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table" id="revenue-ledger-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Date & Time</th>
+                  <th>Spot & Zone</th>
+                  <th>Vehicle & Driver</th>
+                  <th>Duration</th>
+                  <th>Base Tariff</th>
+                  <th>Overtime Penalty</th>
+                  <th>Total Amount</th>
+                  <th>Payment Mode</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-revenue-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Master Slots Table & Operations -->
+        <div class="admin-table-card" style="margin-top: 1.5rem;">
+          <div class="card-title-row">
+            <div>
+              <h3>Live Parking Bays Directory</h3>
+              <p class="sub-text">Real-time status of all 28 physical parking slots.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Spot ID</th>
+                  <th>Zone / Floor</th>
+                  <th>Type</th>
+                  <th>Rate</th>
+                  <th>Status</th>
+                  <th>Current Vehicle</th>
+                  <th>Driver Name</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-spots-tbody">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOOKING MODAL -->
+  <div id="booking-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Reserve Parking Spot</h3>
+          <span id="modal-spot-subtitle" class="modal-subtitle">Spot: A-01 (Ground Floor)</span>
+        </div>
+        <button id="close-modal-btn" class="close-btn">&times;</button>
+      </div>
+
+      <form id="booking-form" class="modal-form">
+        <input type="hidden" id="form-spot-id">
+
+        <div class="form-row-summary">
+          <div class="summary-pill">
+            <span class="label">Rate</span>
+            <span id="form-rate-display" class="val">₹40 / hr</span>
+          </div>
+          <div class="summary-pill">
+            <span class="label">Type</span>
+            <span id="form-type-display" class="val">Car</span>
+          </div>
+          <div class="summary-pill">
+            <span class="label">Zone</span>
+            <span id="form-zone-display" class="val">Zone A</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="driver-name">Driver Full Name *</label>
+          <input type="text" id="driver-name" required placeholder="e.g. John Doe" autocomplete="name">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="driver-phone">Mobile Number *</label>
+            <input type="tel" id="driver-phone" required placeholder="e.g. 9876543210" maxlength="10">
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-number">Vehicle Reg. No. *</label>
+            <input type="text" id="vehicle-number" required placeholder="e.g. DL-01-AB-1234" style="text-transform: uppercase;">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duration-select">Duration of Stay *</label>
+            <select id="duration-select" required>
+              <option value="1">1 Hour</option>
+              <option value="2" selected>2 Hours</option>
+              <option value="3">3 Hours</option>
+              <option value="4">4 Hours</option>
+              <option value="5">5 Hours</option>
+              <option value="8">8 Hours (Full Day Shift)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="payment-method-select">Payment Mode *</label>
+            <select id="payment-method-select" required>
+              <option value="UPI / QR">UPI / QR Code</option>
+              <option value="Fastag">Fastag Auto-Pay</option>
+              <option value="Card">Debit / Credit Card</option>
+              <option value="Cash">Cash at Kiosk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fare-calculation-box">
+          <div class="fare-row">
+            <span>Base Tariff</span>
+            <span id="fare-base">₹40 × 2 hrs</span>
+          </div>
+          <div class="fare-row total">
+            <span>Total Payable Amount</span>
+            <span id="fare-total">₹80</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-booking-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="submit-booking-btn" class="btn btn-primary">Confirm & Book Spot</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DIGITAL TICKET / PARKING PASS MODAL -->
+  <div id="ticket-modal" class="modal-overlay hidden">
+    <div class="modal-card ticket-modal-card">
+      <div class="ticket-wrapper" id="printable-ticket">
+        <div class="ticket-header">
+          <div class="ticket-brand">
+            <span>🅿️ ParkSmart</span>
+            <span class="ticket-type-tag" id="ticket-vehicle-tag">CAR PASS</span>
+          </div>
+          <div class="ticket-badge-confirmed">CONFIRMED</div>
+        </div>
+
+        <div class="ticket-body">
+          <div class="ticket-spot-highlight">
+            <span class="spot-title">ASSIGNED PARKING SPOT</span>
+            <span class="spot-code" id="ticket-spot-id">A-01</span>
+            <span class="spot-zone" id="ticket-zone-name">Zone A (Ground Floor)</span>
+          </div>
+
+          <div class="ticket-grid">
+            <div class="ticket-cell">
+              <span class="t-label">Booking ID</span>
+              <span class="t-val" id="ticket-id">BK-984321</span>
+            </div>
+            <div class="ticket-cell">
+              <span class="t-label">Driver Name</span>
+              <span class="t-val" id="ticket-driver">John Doe</span>
+            </div>
+            <div class="ticket-cell">
+              <span class="t-label">Vehicle Number</span>
+              <span class="t-val mono" id="ticket-vehicle">DL-01-AB-1234</span>
+            </div>
+            <div class="ticket-cell">
+              <span class="t-label">Duration</span>
+              <span class="t-val" id="ticket-duration">2 Hours</span>
+            </div>
+            <div class="ticket-cell">
+              <span class="t-label">Entry Time</span>
+              <span class="t-val" id="ticket-entry">10:45 AM</span>
+            </div>
+            <div class="ticket-cell">
+              <span class="t-label">Amount Paid</span>
+              <span class="t-val price" id="ticket-price">₹80</span>
+            </div>
+          </div>
+
+          <!-- Digital QR Section -->
+          <div class="ticket-qr-section">
+            <div class="qr-canvas-container">
+              <canvas id="ticket-qr-canvas" width="130" height="130"></canvas>
+            </div>
+            <div class="qr-info">
+              <span class="qr-tag">Scan at Barrier Gate</span>
+              <span class="qr-sub">Scan this QR Code at the automated barrier gate upon entry and exit.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ticket-footer">
+          <p>Please vacate within the allotted time to avoid overstay penalty (₹50 base + ₹1/min).</p>
+        </div>
+      </div>
+
+      <div class="ticket-actions no-print">
+        <button id="print-ticket-btn" class="btn btn-primary">🖨️ Print Ticket / Save PDF</button>
+        <button id="close-ticket-btn" class="btn btn-secondary">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERTIME / PENALTY CHECKOUT MODAL -->
+  <div id="penalty-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header penalty-header">
+        <div>
+          <h3>⚠️ Overtime Penalty Checkout</h3>
+          <span class="modal-subtitle">Time Exceeded - Gate Barrier Settlement</span>
+        </div>
+        <button id="close-penalty-modal-btn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="modal-form">
+        <div class="penalty-warning-banner">
+          <span>🚨</span>
+          <div>
+            <strong>Booking Time Expired!</strong>
+            <p>Vehicle has overstayed beyond the reserved duration. A mandatory penalty has been calculated as per facility policy.</p>
+          </div>
+        </div>
+
+        <div class="penalty-summary-box">
+          <div class="p-row">
+            <span>Spot Code:</span>
+            <strong id="pen-spot-id">B-03</strong>
+          </div>
+          <div class="p-row">
+            <span>Vehicle Number:</span>
+            <strong id="pen-vehicle-no">KA-05-MM-4455</strong>
+          </div>
+          <div class="p-row">
+            <span>Scheduled Duration:</span>
+            <span id="pen-scheduled">2 Hours</span>
+          </div>
+          <div class="p-row">
+            <span>Overstay Duration:</span>
+            <span id="pen-overstay-time" style="color:var(--danger); font-weight:700;">+25 Mins</span>
+          </div>
+
+          <hr class="p-divider">
+
+          <div class="p-row">
+            <span>Base Booking Tariff (Paid):</span>
+            <span id="pen-base-fee">₹80</span>
+          </div>
+          <div class="p-row penalty-fee-row">
+            <span>Overtime Penalty (₹50 base + ₹1/min):</span>
+            <span id="pen-penalty-fee" style="color:var(--danger); font-weight:800;">₹75</span>
+          </div>
+          <div class="p-row grand-total-row">
+            <span>Total Payable to Clear Gate:</span>
+            <span id="pen-total-due" style="font-size:1.25rem; font-weight:900; color:var(--primary);">₹155</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-penalty-btn" class="btn btn-secondary">Back</button>
+          <button type="button" id="confirm-penalty-pay-btn" class="btn btn-danger">💳 Settle Penalty & Vacate Spot</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

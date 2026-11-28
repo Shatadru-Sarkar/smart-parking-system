@@ -1,0 +1,21 @@
+# Node Modules
+node_modules/
+
+# Environment Variables & Secrets
+.env
+.env.local
+
+# Operating System Files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+*.tmp
+*.log
+
+# Editor configurations
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

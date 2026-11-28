@@ -1,0 +1,25 @@
+{
+  "name": "smart-parking-system",
+  "version": "1.0.0",
+  "description": "Smart Parking Spot Finder and Booking System - College Web Development Project",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "parking",
+    "smart-city",
+    "mean-stack",
+    "node",
+    "express",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "College Student",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

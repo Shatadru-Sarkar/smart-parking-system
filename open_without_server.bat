@@ -1,0 +1,3 @@
+@echo off
+echo Opening Smart Parking Spot Finder & Booking directly in your web browser...
+start "" "%~dp0index.html"

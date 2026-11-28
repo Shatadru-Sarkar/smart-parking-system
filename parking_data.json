@@ -1,0 +1,452 @@
+{
+  "spots": [
+    {
+      "id": "A-01",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-02",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": true,
+      "currentBooking": {
+        "bookingId": "BK-1002",
+        "spotId": "A-02",
+        "zone": "Zone A (Ground Floor)",
+        "driverName": "Rahul Sharma",
+        "phone": "9876543210",
+        "vehicleNumber": "DL-01-AB-1234",
+        "vehicleType": "Car",
+        "startTime": "2026-11-28T05:15:00.000Z",
+        "durationHours": 2,
+        "endTime": "2026-11-28T07:15:00.000Z",
+        "baseAmount": 80,
+        "penaltyAmount": 0,
+        "totalAmount": 80,
+        "paymentMethod": "UPI",
+        "status": "Active"
+      }
+    },
+    {
+      "id": "A-03",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-04",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-05",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-06",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-07",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-08",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-09",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Bike",
+      "hourlyRate": 20,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-10",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Bike",
+      "hourlyRate": 20,
+      "isOccupied": true,
+      "currentBooking": {
+        "bookingId": "BK-299309",
+        "spotId": "A-10",
+        "zone": "Zone A (Ground Floor)",
+        "driverName": "ABC",
+        "phone": "9870001122",
+        "vehicleNumber": "WB-01-AA-9999",
+        "vehicleType": "Bike",
+        "startTime": "2026-11-28T05:46:00.000Z",
+        "durationHours": 3,
+        "endTime": "2026-11-28T08:46:00.000Z",
+        "baseAmount": 60,
+        "penaltyAmount": 0,
+        "totalAmount": 60,
+        "paymentMethod": "Cash",
+        "status": "Active"
+      }
+    },
+    {
+      "id": "A-11",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Bike",
+      "hourlyRate": 20,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "A-12",
+      "zone": "Zone A (Ground Floor)",
+      "type": "Bike",
+      "hourlyRate": 20,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-01",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-02",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-03",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-04",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-05",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-06",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-07",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-08",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-09",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "B-10",
+      "zone": "Zone B (Basement 1)",
+      "type": "Car",
+      "hourlyRate": 40,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "EV-01",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": true,
+      "currentBooking": {
+        "bookingId": "BK-3001",
+        "spotId": "EV-01",
+        "zone": "Zone C (EV Charging Area)",
+        "driverName": "Priya Verma",
+        "phone": "9820054321",
+        "vehicleNumber": "WB-02-EV-0001",
+        "vehicleType": "EV Car",
+        "startTime": "2026-11-28T05:35:00.000Z",
+        "durationHours": 2,
+        "endTime": "2026-11-28T07:35:00.000Z",
+        "baseAmount": 120,
+        "penaltyAmount": 0,
+        "totalAmount": 120,
+        "paymentMethod": "Card",
+        "status": "Active"
+      }
+    },
+    {
+      "id": "EV-02",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": true,
+      "currentBooking": {
+        "bookingId": "BK-473300",
+        "spotId": "EV-02",
+        "zone": "Zone C (EV Charging Area)",
+        "driverName": "ABCD",
+        "phone": "97888",
+        "vehicleNumber": "WB-01-AA-9997",
+        "vehicleType": "EV Car",
+        "startTime": "2026-11-28T06:58:32.481Z",
+        "durationHours": 1,
+        "endTime": "2026-11-28T07:58:32.481Z",
+        "baseAmount": 60,
+        "penaltyAmount": 0,
+        "totalAmount": 60,
+        "paymentMethod": "UPI / QR",
+        "status": "Active"
+      }
+    },
+    {
+      "id": "EV-03",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "EV-04",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "EV-05",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": false,
+      "currentBooking": null
+    },
+    {
+      "id": "EV-06",
+      "zone": "Zone C (EV Charging Area)",
+      "type": "EV Car",
+      "hourlyRate": 60,
+      "isOccupied": false,
+      "currentBooking": null
+    }
+  ],
+  "bookings": [
+    {
+      "bookingId": "BK-274922",
+      "spotId": "A-01",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "XYZ",
+      "phone": "888",
+      "vehicleNumber": "WB-01-AA-9995",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T08:28:57.420Z",
+      "durationHours": 1,
+      "endTime": "2026-11-28T09:28:57.420Z",
+      "baseAmount": 40,
+      "penaltyAmount": 0,
+      "totalAmount": 40,
+      "paymentMethod": "UPI / QR",
+      "status": "Completed",
+      "checkoutTime": "2026-11-28T08:30:56.907Z"
+    },
+    {
+      "bookingId": "BK-473300",
+      "spotId": "EV-02",
+      "zone": "Zone C (EV Charging Area)",
+      "driverName": "ABCD",
+      "phone": "97888",
+      "vehicleNumber": "WB-01-AA-9997",
+      "vehicleType": "EV Car",
+      "startTime": "2026-11-28T06:58:32.481Z",
+      "durationHours": 1,
+      "endTime": "2026-11-28T07:58:32.481Z",
+      "baseAmount": 60,
+      "penaltyAmount": 0,
+      "totalAmount": 60,
+      "paymentMethod": "UPI / QR",
+      "status": "Active"
+    },
+    {
+      "bookingId": "BK-915319",
+      "spotId": "A-01",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "ABCD",
+      "phone": "9788",
+      "vehicleNumber": "WB-01-AA-9998",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T06:54:21.141Z",
+      "durationHours": 1,
+      "endTime": "2026-11-28T07:54:21.141Z",
+      "baseAmount": 40,
+      "penaltyAmount": 0,
+      "totalAmount": 40,
+      "paymentMethod": "UPI / QR",
+      "status": "Completed",
+      "checkoutTime": "2026-11-28T06:57:12.242Z"
+    },
+    {
+      "bookingId": "BK-2003",
+      "spotId": "B-03",
+      "zone": "Zone B (Basement 1)",
+      "driverName": "Vikram Singh",
+      "phone": "9845012345",
+      "vehicleNumber": "KA-05-MM-4455",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T03:30:00.000Z",
+      "durationHours": 2,
+      "endTime": "2026-11-28T05:30:00.000Z",
+      "baseAmount": 80,
+      "penaltyAmount": 137,
+      "totalAmount": 217,
+      "paymentMethod": "Fastag",
+      "status": "Completed",
+      "checkoutTime": "2026-11-28T06:57:20.626Z"
+    },
+    {
+      "bookingId": "BK-3001",
+      "spotId": "EV-01",
+      "zone": "Zone C (EV Charging Area)",
+      "driverName": "Priya Verma",
+      "phone": "9820054321",
+      "vehicleNumber": "WB-02-EV-0001",
+      "vehicleType": "EV Car",
+      "startTime": "2026-11-28T05:35:00.000Z",
+      "durationHours": 2,
+      "endTime": "2026-11-28T07:35:00.000Z",
+      "baseAmount": 120,
+      "penaltyAmount": 0,
+      "totalAmount": 120,
+      "paymentMethod": "Card",
+      "status": "Active"
+    },
+    {
+      "bookingId": "BK-299309",
+      "spotId": "A-10",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "ABC",
+      "phone": "9870001122",
+      "vehicleNumber": "WB-01-AA-9999",
+      "vehicleType": "Bike",
+      "startTime": "2026-11-28T05:46:00.000Z",
+      "durationHours": 3,
+      "endTime": "2026-11-28T08:46:00.000Z",
+      "baseAmount": 60,
+      "penaltyAmount": 0,
+      "totalAmount": 60,
+      "paymentMethod": "Cash",
+      "status": "Active"
+    },
+    {
+      "bookingId": "BK-1002",
+      "spotId": "A-02",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "Rahul Sharma",
+      "phone": "9876543210",
+      "vehicleNumber": "DL-01-AB-1234",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T05:15:00.000Z",
+      "durationHours": 2,
+      "endTime": "2026-11-28T07:15:00.000Z",
+      "baseAmount": 80,
+      "penaltyAmount": 0,
+      "totalAmount": 80,
+      "paymentMethod": "UPI",
+      "status": "Active"
+    },
+    {
+      "bookingId": "BK-1005",
+      "spotId": "A-05",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "Ananya Roy",
+      "phone": "9812345678",
+      "vehicleNumber": "MH-04-XY-9876",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T05:20:00.000Z",
+      "durationHours": 2,
+      "endTime": "2026-11-28T07:20:00.000Z",
+      "baseAmount": 80,
+      "penaltyAmount": 0,
+      "totalAmount": 80,
+      "paymentMethod": "UPI",
+      "status": "Completed",
+      "checkoutTime": "2026-11-28T06:56:49.878Z"
+    },
+    {
+      "bookingId": "BK-0912",
+      "spotId": "A-01",
+      "zone": "Zone A (Ground Floor)",
+      "driverName": "Suresh Kumar",
+      "phone": "9833445566",
+      "vehicleNumber": "DL-08-CC-1122",
+      "vehicleType": "Car",
+      "startTime": "2026-11-28T02:00:00.000Z",
+      "durationHours": 2,
+      "endTime": "2026-11-28T04:00:00.000Z",
+      "checkoutTime": "2026-11-28T04:15:00.000Z",
+      "baseAmount": 80,
+      "penaltyAmount": 65,
+      "totalAmount": 145,
+      "paymentMethod": "Fastag",
+      "status": "Completed"
+    }
+  ]
+}
